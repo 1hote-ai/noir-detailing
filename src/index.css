@@ -11,6 +11,10 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 84px;
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-ink);

@@ -58,20 +58,20 @@ export const Footer = () => {
           <div>
             <h4 className="text-xs font-semibold tracking-widest uppercase mb-6">{t.services}</h4>
             <ul className="flex flex-col gap-4 text-sm text-ink/60 font-body">
-              <li><a href="#" className="hover:text-accent transition-colors">{t.s1}</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">{t.s2}</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">{t.s3}</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">{t.s4}</a></li>
+              <li><a href="#services" className="hover:text-accent transition-colors">{t.s1}</a></li>
+              <li><a href="#services" className="hover:text-accent transition-colors">{t.s2}</a></li>
+              <li><a href="#services" className="hover:text-accent transition-colors">{t.s3}</a></li>
+              <li><a href="#services" className="hover:text-accent transition-colors">{t.s4}</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-xs font-semibold tracking-widest uppercase mb-6">{t.company}</h4>
             <ul className="flex flex-col gap-4 text-sm text-ink/60 font-body">
-              <li><a href="#" className="hover:text-accent transition-colors">{t.c1}</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">{t.c2}</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">{t.c3}</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">{t.c4}</a></li>
+              <li><a href="#transformation" className="hover:text-accent transition-colors">{t.c1}</a></li>
+              <li><a href="#process" className="hover:text-accent transition-colors">{t.c2}</a></li>
+              <li><a href="#gallery" className="hover:text-accent transition-colors">{t.c3}</a></li>
+              <li><a href="#booking" className="hover:text-accent transition-colors">{t.c4}</a></li>
             </ul>
           </div>
 
