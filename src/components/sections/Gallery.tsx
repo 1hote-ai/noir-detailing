@@ -5,8 +5,8 @@ import { useLanguage } from '../../context/LanguageContext';
 const getGalleryItems = (lang: string) => [
 
   {
-    src: "/images/black_porsche_992.jpg",
-    fallback: "/images/black_porsche_992.jpg",
+    src: "/images/work_bmw_m4.jpg",
+    fallback: "/images/work_bmw_m4.jpg",
     alt: "BMW M4 Ceramic Coating",
     title: "BMW M4",
     service: lang === 'RU' ? "Керамика" : "Ceramic Protection",
@@ -16,8 +16,8 @@ const getGalleryItems = (lang: string) => [
     servicesList: [lang === 'RU' ? "Коррекция ЛКП" : "Paint Correction", lang === 'RU' ? "Керамическое покрытие" : "Ceramic Coating", lang === 'RU' ? "Детейлинг экстерьера" : "Exterior Detailing"]
   },
   {
-    src: "/images/porsche_taycan_side.jpg",
-    fallback: "/images/porsche_taycan_side.jpg",
+    src: "/images/work_amg_gt.jpg",
+    fallback: "/images/work_amg_gt.jpg",
     alt: "Mercedes AMG GT Paint Correction",
     title: "AMG GT",
     service: lang === 'RU' ? "Коррекция ЛКП" : "Paint Correction",
@@ -28,8 +28,8 @@ const getGalleryItems = (lang: string) => [
     servicesList: [lang === 'RU' ? "Коррекция ЛКП" : "Paint Correction", lang === 'RU' ? "Керамическое покрытие" : "Ceramic Coating", lang === 'RU' ? "Детейлинг экстерьера" : "Exterior Detailing"]
   },
   {
-    src: "/images/mercedes_black_studio_side.jpg",
-    fallback: "/images/mercedes_black_studio_side.jpg",
+    src: "/images/work_range_rover.jpg",
+    fallback: "/images/work_range_rover.jpg",
     alt: "Range Rover Full Detail",
     title: "RANGE ROVER SVR",
     service: lang === 'RU' ? "Полный детейлинг" : "Full Detail",
@@ -39,8 +39,8 @@ const getGalleryItems = (lang: string) => [
     servicesList: [lang === 'RU' ? "Полный детейлинг" : "Full Detail", lang === 'RU' ? "Детейлинг интерьера" : "Interior Detailing", lang === 'RU' ? "Защита ЛКП" : "Paint Protection"]
   },
   {
-    src: "/images/dark_porsche_studio_side.jpg",
-    fallback: "/images/dark_porsche_studio_side.jpg",
+    src: "/images/work_audi_s5.jpg",
+    fallback: "/images/work_audi_s5.jpg",
     alt: "Audi S5 Deep Cleaning",
     title: "AUDI S5",
     service: lang === 'RU' ? "Глубокая очистка" : "Deep Cleaning",
@@ -50,8 +50,8 @@ const getGalleryItems = (lang: string) => [
     servicesList: [lang === 'RU' ? "Глубокая очистка" : "Deep Cleaning", lang === 'RU' ? "Детейлинг интерьера" : "Interior Detailing", lang === 'RU' ? "Уход за кожей" : "Leather Treatment"]
   },
   {
-    src: "/images/mclaren_dark_studio.jpg",
-    fallback: "/images/mclaren_dark_studio.jpg",
+    src: "/images/work_ferrari.jpg",
+    fallback: "/images/work_ferrari.jpg",
     alt: "Ferrari LaFerrari Nano Coating",
     title: "FERRARI LAFERRARI",
     service: lang === 'RU' ? "Нанокерамика" : "Nano Coating",
@@ -61,8 +61,8 @@ const getGalleryItems = (lang: string) => [
     servicesList: [lang === 'RU' ? "Нанокерамика" : "Nano Coating", lang === 'RU' ? "Коррекция ЛКП" : "Paint Correction", lang === 'RU' ? "Детейлинг экстерьера" : "Exterior Detailing"]
   },
   {
-    src: "/images/dark_studio_supercar.jpg",
-    fallback: "/images/dark_studio_supercar.jpg",
+    src: "/images/work_lamborghini.jpg",
+    fallback: "/images/work_lamborghini.jpg",
     alt: "Lamborghini Huracan Full Restoration",
     title: "LAMBORGHINI HURACAN",
     service: lang === 'RU' ? "Полное восстановление" : "Full Restoration",
@@ -171,7 +171,7 @@ const CaseModal = ({
           </ul>
           
           <a
-            href="#contact"
+            href="#booking"
             onClick={onClose}
             className="inline-flex items-center justify-center border border-accent text-accent px-8 py-4 text-[10px] md:text-xs font-semibold tracking-[0.2em] uppercase hover:bg-accent hover:text-black transition-colors duration-500"
           >

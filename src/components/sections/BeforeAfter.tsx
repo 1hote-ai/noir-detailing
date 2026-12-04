@@ -72,19 +72,23 @@ export const BeforeAfter = () => {
     setSliderPosition(percent);
   }, []);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent) => {
+  const handlePointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+    handleMove(e.clientX);
+  }, [handleMove]);
+
+  const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDragging) return;
     handleMove(e.clientX);
   }, [isDragging, handleMove]);
 
-  const handleTouchMove = useCallback((e: React.TouchEvent) => {
-    if (!isDragging) return;
-    handleMove(e.touches[0].clientX);
-  }, [isDragging, handleMove]);
-
-  const handleClick = (e: React.MouseEvent) => {
-    handleMove(e.clientX);
-  };
+  const handlePointerUp = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    setIsDragging(false);
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  }, []);
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? examples.length - 1 : prev - 1));
@@ -168,15 +172,11 @@ export const BeforeAfter = () => {
             >
               <div 
                 ref={containerRef}
-                className="relative w-full aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/9] overflow-hidden select-none cursor-ew-resize"
-                onClick={handleClick}
-                onMouseDown={() => setIsDragging(true)}
-                onMouseUp={() => setIsDragging(false)}
-                onMouseLeave={() => setIsDragging(false)}
-                onMouseMove={handleMouseMove}
-                onTouchStart={() => setIsDragging(true)}
-                onTouchEnd={() => setIsDragging(false)}
-                onTouchMove={handleTouchMove}
+                className="relative w-full aspect-[16/9] md:aspect-[4/3] lg:aspect-[16/9] overflow-hidden select-none cursor-ew-resize touch-pan-y"
+                onPointerDown={handlePointerDown}
+                onPointerMove={handlePointerMove}
+                onPointerUp={handlePointerUp}
+                onPointerCancel={handlePointerUp}
               >
                 <div className="absolute inset-0 w-full h-full pointer-events-none">
                   <img 
@@ -213,7 +213,7 @@ export const BeforeAfter = () => {
                   className="absolute top-0 bottom-0 z-20 w-[1.5px] bg-accent/80 pointer-events-none shadow-[0_0_10px_rgba(212,175,55,0.5)]"
                   style={{ left: `${sliderPosition}%` }}
                 >
-                  <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-accent text-bg flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.4)] text-xs font-bold tracking-tighter transition-all duration-300 ${isDragging ? 'scale-90 bg-white' : 'scale-100 hover:scale-110'}`}>
+                  <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-accent text-bg flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.4)] text-xs font-bold tracking-tighter transition-all duration-300 touch-none ${isDragging ? 'scale-90 bg-white' : 'scale-100 hover:scale-110'}`}>
                     <span>&lsaquo;&rsaquo;</span>
                   </div>
                 </div>

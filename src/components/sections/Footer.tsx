@@ -1,45 +1,49 @@
+import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 
 const content = {
   EN: {
-    desc: 'Premium automotive detailing studio specializing in paint correction, ceramic coatings, and paint protection film.',
+    desc: 'Premium automotive detailing studio concept demonstrating modern web design generated with AI.',
     services: 'Services',
-    company: 'Company',
-    social: 'Social',
-    rights: '© 2024 Noir Detailing. All rights reserved.',
+    company: 'Navigation',
+    social: 'Prototype',
+    rights: '© 2026 Noir Detailing. Demo Concept.',
     s1: 'Paint Correction',
     s2: 'Ceramic Coating',
     s3: 'PPF Installation',
     s4: 'Interior Restoration',
-    c1: 'About Us',
+    c1: 'Before & After',
     c2: 'Our Process',
     c3: 'Portfolio',
-    c4: 'Contact',
+    c4: 'Booking',
     privacy: 'Privacy Policy',
-    terms: 'Terms of Service'
+    terms: 'Terms of Service',
+    demoNotice: 'Demo prototype notice: external social profiles and legal pages are disabled in this educational project.'
   },
   RU: {
-    desc: 'Премиальная студия детейлинга, специализирующаяся на коррекции краски, керамике и антигравийных пленках.',
+    desc: 'Демонстрационный веб-прототип студии автодетейлинга, созданный в рамках учебного исследования.',
     services: 'Услуги',
-    company: 'Компания',
-    social: 'Соцсети',
-    rights: '© 2024 Noir Detailing. Все права защищены.',
+    company: 'Разделы',
+    social: 'Прототип',
+    rights: '© 2026 Noir Detailing. Учебный демо-проект.',
     s1: 'Коррекция ЛКП',
     s2: 'Керамическое покрытие',
     s3: 'Антигравийная пленка',
     s4: 'Реставрация салона',
-    c1: 'О нас',
+    c1: 'До и После',
     c2: 'Наш процесс',
     c3: 'Портфолио',
-    c4: 'Контакты',
+    c4: 'Запись',
     privacy: 'Политика конфиденциальности',
-    terms: 'Условия использования'
+    terms: 'Условия использования',
+    demoNotice: 'Уведомление: внешние соцсети и юридические документы отключены, так как это демонстрационный учебный прототип.'
   }
 };
 
 export const Footer = () => {
   const { lang } = useLanguage();
   const t = content[lang];
+  const [notice, setNotice] = useState(false);
 
   return (
     <footer className="bg-bg py-16 px-4 md:px-8 border-t border-ink/10">
@@ -78,18 +82,25 @@ export const Footer = () => {
           <div>
             <h4 className="text-xs font-semibold tracking-widest uppercase mb-6">{t.social}</h4>
             <ul className="flex flex-col gap-4 text-sm text-ink/60 font-body">
-              <li><a href="#" className="hover:text-accent transition-colors">Instagram</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">YouTube</a></li>
-              <li><a href="#" className="hover:text-accent transition-colors">TikTok</a></li>
+              <li><button type="button" onClick={() => setNotice(true)} className="hover:text-accent transition-colors cursor-pointer">Instagram</button></li>
+              <li><button type="button" onClick={() => setNotice(true)} className="hover:text-accent transition-colors cursor-pointer">YouTube</button></li>
+              <li><button type="button" onClick={() => setNotice(true)} className="hover:text-accent transition-colors cursor-pointer">TikTok</button></li>
             </ul>
           </div>
         </div>
 
+        {notice && (
+          <div className="mb-6 p-4 border border-accent/40 bg-accent/5 text-xs text-ink/80 flex items-center justify-between gap-4">
+            <span>{t.demoNotice}</span>
+            <button type="button" onClick={() => setNotice(false)} className="text-accent uppercase tracking-widest font-semibold cursor-pointer">OK</button>
+          </div>
+        )}
+
         <div className="pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-ink/40 font-body">
           <p>{t.rights}</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-ink transition-colors">{t.privacy}</a>
-            <a href="#" className="hover:text-ink transition-colors">{t.terms}</a>
+            <button type="button" onClick={() => setNotice(true)} className="hover:text-ink transition-colors cursor-pointer">{t.privacy}</button>
+            <button type="button" onClick={() => setNotice(true)} className="hover:text-ink transition-colors cursor-pointer">{t.terms}</button>
           </div>
         </div>
       </div>
